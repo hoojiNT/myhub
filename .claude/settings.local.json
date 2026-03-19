@@ -6,7 +6,11 @@
       "Bash(pnpm install:*)",
       "mcp__Claude_Preview__preview_start",
       "Bash(where pnpm:*)",
-      "Bash(pnpm add:*)"
+      "Bash(pnpm add:*)",
+      "Bash(pnpm build:*)",
+      "Bash(node -e \"const f = require\\(''./node_modules/.pnpm/jsondiffpatch@0.7.3/node_modules/jsondiffpatch/lib/formatters/html.js''\\); console.log\\(Object.keys\\(f\\)\\)\")",
+      "Bash(node -e \"import\\(''jsondiffpatch/formatters/html''\\).then\\(m => console.log\\(Object.keys\\(m\\)\\)\\).catch\\(e => console.log\\(e.message\\)\\)\")",
+      "Bash(pnpm cf:deploy)"
     ]
   }
 }

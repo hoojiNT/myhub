@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import * as jsondiffpatch from 'jsondiffpatch'
+import * as htmlFormatter from 'jsondiffpatch/formatters/html'
 
 definePageMeta({ layout: 'minimal' })
 useHead({ title: 'JSON Diff — MyHub Tools' })
@@ -33,7 +34,7 @@ function compute() {
 
   // Generate visual HTML
   if (delta.value !== undefined) {
-    htmlOutput.value = jsondiffpatch.formatters.html.format(delta.value, left)
+    htmlOutput.value = htmlFormatter.format(delta.value, left)
   }
 }
 

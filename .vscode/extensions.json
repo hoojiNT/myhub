@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "vue.volar",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "antfu.unocss",
+    "mikestead.dotenv",
+    "prisma.prisma",
+    "ms-azuretools.vscode-docker"
+  ]
+}
