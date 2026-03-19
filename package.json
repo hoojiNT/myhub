@@ -4,16 +4,22 @@
   "type": "module",
   "scripts": {
     "build": "nuxt build",
+    "postbuild": "node scripts/patch-wrangler.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "npx nuxthub preview",
-    "deploy": "npx nuxthub deploy",
+    "preview": "pnpm build && wrangler --cwd dist pages dev",
+    "cf:deploy": "pnpm build && wrangler --cwd dist pages deploy",
+    "db:create": "wrangler d1 create myhub-db",
+    "db:migrate": "wrangler d1 migrations apply myhub-db",
+    "db:migrate:local": "wrangler d1 migrations apply myhub-db --local",
+    "kv:create": "wrangler kv namespace create KV",
     "postinstall": "nuxt prepare",
     "lint": "eslint ."
   },
   "dependencies": {
+    "@libsql/client": "^0.17.0",
     "@nuxt/eslint": "^1.4.1",
-    "@nuxthub/core": "^0.9.0",
+    "@nuxthub/core": "0.10.7",
     "@nuxtjs/color-mode": "^4.0.0",
     "@vite-pwa/nuxt": "^1.1.1",
     "@vueuse/core": "^14.2.1",
@@ -28,7 +34,7 @@
     "nuxt": "^3.17.5",
     "radix-vue": "^1.9.17",
     "tailwind-merge": "^3.5.0",
-    "vue": "^3.5.16",
+    "vue": "^3.5.30",
     "vue-router": "^4.5.1",
     "zod": "^4.3.6"
   },
@@ -42,7 +48,7 @@
     "tailwindcss": "^4.2.2",
     "typescript": "^5.8.3",
     "vue-tsc": "^2.2.10",
-    "wrangler": "^4.20.1"
+    "wrangler": "^4.75.0"
   },
   "packageManager": "pnpm@10.12.1",
   "pnpm": {
@@ -52,6 +58,9 @@
       "sharp",
       "unrs-resolver",
       "workerd"
+    ],
+    "ignoredBuiltDependencies": [
+      "vue-demi"
     ]
   }
 }

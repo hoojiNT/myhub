@@ -24,7 +24,7 @@ export default defineNuxtConfig({
 
   // NuxtHub bindings — D1, KV, R2, AI
   hub: {
-    database: true,
+    db: 'sqlite',
     kv: true,
     blob: true,
     ai: true

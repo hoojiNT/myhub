@@ -1,7 +1,5 @@
-import { drizzle } from 'drizzle-orm/d1'
-import * as schema from '../../db/schema'
+import { db } from 'hub:db'
 
 export function useDb() {
-  const db = useDatabase()
-  return drizzle(db as unknown as D1Database, { schema })
+  return db
 }

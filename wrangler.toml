@@ -1,0 +1,35 @@
+# Cloudflare Pages — myhub
+# Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "myhub"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ── D1 Database ──────────────────────────────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "myhub-db"
+database_id = "53224639-f620-44c5-a08d-524c346573ce"
+migrations_dir = "server/db/migrations/sqlite"
+
+# ── KV Namespace ─────────────────────────────────────────────────────────────
+[[kv_namespaces]]
+binding = "KV"
+id = "ed089b32c7014d9d931fe836f3351a91"
+
+# ── R2 Bucket ────────────────────────────────────────────────────────────────
+[[r2_buckets]]
+binding = "BLOB"
+bucket_name = "myhub-blob"
+
+# ── Workers AI ───────────────────────────────────────────────────────────────
+[ai]
+binding = "AI"
+
+# ── Secrets (set via: pnpm wrangler secret put ANTHROPIC_API_KEY) ─────────────
+# NUXT_ANTHROPIC_API_KEY
+
+# ── Local dev overrides ───────────────────────────────────────────────────────
+[dev]
+port = 3000
