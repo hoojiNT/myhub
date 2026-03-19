@@ -3,7 +3,10 @@
     "allow": [
       "Bash(pnpm dlx:*)",
       "Bash(printf \"n\\\\n\")",
-      "Bash(pnpm install:*)"
+      "Bash(pnpm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(where pnpm:*)",
+      "Bash(pnpm add:*)"
     ]
   }
 }

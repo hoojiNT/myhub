@@ -6,7 +6,8 @@ export default defineNuxtConfig({
     '@nuxthub/core',
     '@nuxt/eslint',
     '@nuxtjs/color-mode',
-    '@vite-pwa/nuxt'
+    '@vite-pwa/nuxt',
+    '@vueuse/nuxt'
   ],
 
   devtools: { enabled: true },
@@ -90,6 +91,11 @@ export default defineNuxtConfig({
     scheduledTasks: {
       '*/10 * * * *': ['news:fetch']
     }
+  },
+
+  // Components: disable path prefix so layout/AppHeader.vue is <AppHeader> not <LayoutAppHeader>
+  components: {
+    dirs: [{ path: '~/components', pathPrefix: false }]
   },
 
   // Auto-import shared utils
