@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm dlx:*)",
+      "Bash(printf \"n\\\\n\")",
+      "Bash(pnpm install:*)"
+    ]
+  }
+}
